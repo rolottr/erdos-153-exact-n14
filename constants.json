@@ -1,0 +1,21 @@
+{
+  "S_min_11": 476,
+  "S_min_12": 642,
+  "S_min_13": 794,
+  "S_min_14": 1014,
+  "data_sha256": "1bc6ff2694cd8166905cea28d51f3563cfe219bd2732588ed1910fa254c89517",
+  "f_14_decimal": 9.657143,
+  "f_14_den": 35,
+  "f_14_num": 338,
+  "n14_D_max": 161,
+  "n14_D_star": 129,
+  "n14_OGR": 127,
+  "n14_cutoff_L_next": 1020,
+  "n14_diameters_count": 35,
+  "n_max_exact": 14,
+  "prover_A_nodes_14": 10437757137,
+  "prover_A_wall_sec_14": 1059.91,
+  "prover_B_nodes_14": 11264370584,
+  "prover_B_wall_sec_14": 2115.45,
+  "script_sha256": "a9cab3d5e5a3621c28ebef611e550dd42f66d80118db30432e0e4488699cf6a5"
+}
