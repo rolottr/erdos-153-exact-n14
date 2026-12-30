@@ -1,0 +1,11 @@
+{
+  "script": "verify.py",
+  "script_sha256": "1e93821cd993ca8e265f9f6efacf0f2a9dd5ed02548358cc78aa71fd5db2bd2d",
+  "constants": {
+    "slack": "2",
+    "sets": "90",
+    "checks": "93696",
+    "ap": "102",
+    "loss": "36"
+  }
+}

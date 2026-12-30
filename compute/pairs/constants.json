@@ -1,0 +1,10 @@
+{
+  "script": "verify.py",
+  "script_sha256": "a1e975bab266b3a4c76b1d048dd680aeaf8517f9ef105c3ef8fe734e571ecaa0",
+  "constants": {
+    "edits": "512",
+    "weight": "288",
+    "cost": "2304",
+    "mean": "165888"
+  }
+}

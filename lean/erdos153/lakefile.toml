@@ -1,0 +1,11 @@
+name = "sidon_gaps"
+version = "0.2.0"
+defaultTargets = ["Erdos153"]
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures.git"
+rev = "81b9ece3370fcb843744d41c74fa69ae8a125ac4"
+
+[[lean_lib]]
+name = "Erdos153"

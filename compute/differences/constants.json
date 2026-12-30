@@ -1,0 +1,10 @@
+{
+  "script": "verify.py",
+  "script_sha256": "24605e9781b23d84a69ab8612cbe485e08a0207c74020ed3831338c090132652",
+  "constants": {
+    "sets": "90",
+    "cases": "18450",
+    "costs": "630",
+    "large": "72"
+  }
+}

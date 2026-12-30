@@ -1,0 +1,12 @@
+{
+  "script": "verify.py",
+  "script_sha256": "0a594d17514cb0855e4c11ba1150795c9c2ef2833a69a696bf27b4bebd38b64b",
+  "constants": {
+    "parent": "82",
+    "pairs": "26896",
+    "seeds": "102992",
+    "scales": "57",
+    "match": "262144",
+    "loss": "134"
+  }
+}

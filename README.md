@@ -8,6 +8,108 @@ $$S(A) := \sum_{i = 1}^{t - 1} (s_{i + 1} - s_i)^2, \qquad Q(A) := \frac{S(A)}{t
 
 **Erdős Problem #153 (Erdős–Sárközy–Sós) asks whether $f(n) \to \infty$ as $n \to \infty$ and remains OPEN.** This repository reports a finite exact determination of $S_{\min}(14)$ and $f(14)$, together with independent verification of $2 \le n \le 13$; no claim is made on the open asymptotic question.
 
+## v0.2.0 · Lean reductions and finite checks
+
+**Erdős #153 remains open.** The new results prove divergence for several
+families of Sidon sets. They also show exactly what remains to prove for the
+[Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/ErdosProblems/153.lean).
+The finite search for $n=14$ below is independent of the Lean proofs.
+
+For context, the [problem history](https://erdosproblems.ai/wiki/problems/additive_bases/E0153)
+records earlier work by Yu Leon Liu and Rajveer Kapoor on near-extremal
+Sidon sets. The criteria here can apply to a subset of the measured set.
+See also the [statement audit](https://github.com/BoltonBailey/formal-conjectures-ai-review/blob/main/audits/FormalConjectures/ErdosProblems/153/Erdos153-erdos_153.json)
+for the uniform interpretation of the infimum.
+
+### What the reduction leaves open
+
+Write $D=\max A-\min A$. In [Upstream.lean](lean/erdos153/Erdos153/Upstream.lean),
+`Erdos153.f_eq` reindexes the gaps in the upstream infimum. For every fixed
+positive integer $c$, `Erdos153.upstream_reduction` proves both directions of
+
+```lean
+Tendsto f atTop atTop ↔ remainingGoal c
+```
+
+For each natural threshold $M$, the right side asks for $Q(A)\ge M$ for
+every sufficiently large $n$ and every size-$n$ Sidon set satisfying all of
+the following, with $q=36c^2M$.
+
+- $4D^2 < M n^4$.
+- There is no `APWitness A c q`. This certificate uses a progression in a
+  Sidon superset of $A$.
+- There is no `MixedWitness A c q`. This certificate uses two subsets
+  $B,C\subseteq A$ with a small mixed sumset $B+C+C$.
+- There is no `HoleWitness A M`. This certificate sums lower bounds from
+  intervals with few missing differences.
+
+The [precise size conditions](lean/erdos153/Erdos153/Partial.lean#L1067-L1089)
+matter. For $n\ge2$, `outside_remaining` gives the desired bound whenever
+one of those four conditions fails. The uniform bound inside this class is
+unproved. The equivalence uses the imported definition of $f$ and does not
+rely on a proof of the open conjecture.
+
+### Twenty results in [Partial.lean](lean/erdos153/Erdos153/Partial.lean)
+
+All names below belong to `Erdos153`. In the asymptotic statements, a
+comparable subset $B$ has size $k\ge n/c$ for fixed $c>0$.
+
+| Declarations | Result |
+| --- | --- |
+| `diameter_bound`, `dyadic_bound`, `pair_witness` | $4D^2\le t S(A)$, a sum of contributions from disjoint dyadic intervals, and the calibration $Q(\{0,1\})=2/3$. |
+| `translate_bound`, `core_bound`, `tendsto_of_cores` | A bound on translated subsets of a Sidon set yields $Q(A)\ge q/(36c^2)$ given suitable cores at $q$ successive scales. Arbitrarily many such scales give divergence. |
+| `progression_bound`, `progression_tendsto` | A comparable subset in an arithmetic progression of bounded positive step and at most $k^2+o(n^2)+1$ sites suffices for divergence. |
+| `expansion_bound`, `mixed_bound`, `mixed_tendsto` | Divergence follows when $B,C\subseteq A$, $B$ is comparable, $\lvert C\rvert^2/n\to\infty$ and $\lvert B+C+C\rvert\le k^2+o(n^2)$. |
+| `box_cluster`, `box_tendsto` | The mixed criterion follows for a comparable subset in an image of a fixed-rank integer box of volume at most $k^2+o(n^2)$. The offset and generators are nonnegative and may vary. |
+| `separated_bound`, `holes_edge`, `holes_cost`, `holes_bound` | Separated shifts bound the number of marks near the minimum. At consecutive widths $L_j=L2^j\le D$, let $H_j$ count differences absent in $[z_j,z_j+2L_j)$ with $z_j\ge2L_j$. Then $Q(A)\ge n^{-2}\sum_j L_j^2/(6(n+H_j))$. |
+| `harmonic_bound`, `holes_tendsto` | If $n^2(n+H_j)\le c(q-j)L_j^2$ for $0\le j<q$, the bound reaches $\sum_{i=1}^q 1/(6ci)$. Eventual availability for every $q$ suffices. |
+| `reduction` | The reindexed infimum diverges exactly when `remainingGoal c` holds. |
+
+### Two computational barriers
+
+**Barrier I.** A discrete relaxation permits finite cost. On 64 and 128
+bins the [verifier](compute/barriers/verify_153_compute.py) normalizes
+integer weights approximating $(x(1-x))^{-1/4}$ at bin midpoints. It checks
+the autocorrelation and Cauchy–Schwarz gap expression with rational arithmetic.
+On 128 bins the maximum correlation is about 1.067144 and the expression is
+about 26.2773, strictly below 29. This calculation establishes feasibility in
+these finite models. It gives neither an optimal constant nor a Sidon realization.
+
+**Barrier II.** The [five Sidon sets](compute/barriers/witnesses.json) of sizes
+60, 80, 100, 120 and 150 illustrate why the diameter matters. Their normalized
+cost $\Phi=Q(A)/(D/n^2)^2$ is below 31. At $n=150$, $D=220434$ and
+$\Phi\approx30.186$. Small normalized cost can coexist with large $Q(A)$.
+If $D$ grows proportionally to $n^3$, the diameter bound alone forces
+$Q(A)$ to diverge. These finite examples give no infinite family with bounded
+$Q(A)$ and leave the bounded-$D/n^2$ regime open.
+
+[Gate 0](compute/README.md) also checks 154 instances of the translate
+inequality and six supporting computation packets. These checks are
+independent of the formal proofs.
+
+### Reproduce v0.2.0
+
+From the repository root on Linux, use Bash, Python 3.10 or later (standard
+library), a C++17 compiler (`g++`), Git, and [elan](https://github.com/leanprover/elan).
+
+```sh
+sha256sum --strict -c SHA256SUMS
+./verify_compute.sh
+./verify_lean.sh
+```
+
+The computation script checks the original dataset and its negative controls,
+repeats both searches at $n=10$, and runs all seven packets in temporary
+directories. The full $n=14$ searches are separate, with commands below.
+The Lean script uses Lean 4.36.0, fetches the Mathlib cache on a fresh checkout,
+builds the project, replays both proof modules with `leanchecker`, checks dependency
+revisions and audits all 32 public theorem and lemma declarations, including
+the 20 above and both declarations in `Upstream.lean`. The allowed axioms are
+`propext`, `Classical.choice` and `Quot.sound`.
+
+Author of the v0.2.0 additions — Nicolas Fernando Martini
+(<nmartini.dev@gmail.com>). See [LICENSE](LICENSE) for their terms.
+
 ## Prior Frontier and Credits
 
 - **itsfinidi** (`itsfinidi/erdos-153-sidon-gaps`, EPAD `zzdge4`) proved diameter–gap tradeoff theorems and computed exact $S_{\min}(n)$ for $2 \le n \le 12$.

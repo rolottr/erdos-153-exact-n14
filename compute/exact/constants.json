@@ -1,0 +1,11 @@
+{
+  "script": "verify.py",
+  "script_sha256": "66dd1c39a9e86d8b670a8f3a2b84d2aaa12119303b74b2514676ec071760c556",
+  "constants": {
+    "words": "45549",
+    "solutions": "33",
+    "cases": "2678",
+    "surviving": "1340",
+    "ambiguous": "16"
+  }
+}

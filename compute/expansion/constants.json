@@ -1,0 +1,9 @@
+{
+  "script": "verify.py",
+  "script_sha256": "e743f7b1e991f400292d6358fcbdc81729ecc3eed8b402d1c675bb44d8785a54",
+  "constants": {
+    "small": "1481",
+    "scale": "84",
+    "grid": "144"
+  }
+}
